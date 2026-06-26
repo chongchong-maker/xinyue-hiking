@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欣悦普拉提 · 暑期徒步活动方案</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: #f5f0eb;
+            color: #3e3a36;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== 顶部导航 ===== */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .top-bar .logo-area { display: flex; align-items: center; gap: 12px; }
+        .top-bar .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #7b9e6b, #5a8460);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .top-bar .logo-icon svg { width: 28px; height: 28px; }
+        .top-bar .logo-text {
+            font-size: 17px; font-weight: 600;
+            color: #3e3a36; letter-spacing: 1px;
+        }
+        .top-bar .nav-links { display: flex; gap: 28px; font-size: 14px; color: #888; }
+        .top-bar .nav-links span { cursor: pointer; transition: color 0.3s; }
+        .top-bar .nav-links span:hover { color: #7b9e6b; }
+        .top-bar .page-indicator {
+            display: flex; align-items: center; gap: 8px; font-size: 13px; color: #aaa;
+        }
+        .top-bar .page-indicator .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #d4cfc4; transition: all 0.3s;
+        }
+        .top-bar .page-indicator .dot.active {
+            background: #7b9e6b; width: 24px; border-radius: 4px;
+        }
+
+        /* ===== 页面容器 ===== */
+        .pages-wrapper {
+            margin-top: 80px;
+        }
+
+        /* 每个页面是一张长图 */
+        .page {
+            max-width: 480px;
+            margin: 0 auto 60px;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            scroll-margin-top: 80px;
+        }
+
+        /* ===== 滚动动画 ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 第1页 - 封面 ===== */
+        .hero-section {
+            position: relative;
+            height: 680px;
+            background: linear-gradient(180deg, #e8f0e3 0%, #d4e5cc 35%, #c5d9b8 60%, #8aab7a 100%);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg-layer-1 {
+            position: absolute; top: -60px; right: -80px;
+            width: 360px; height: 360px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        }
+        .hero-bg-layer-2 {
+            position: absolute; bottom: -40px; left: -60px;
+            width: 260px; height: 260px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(122,158,107,0.2) 0%, transparent 70%);
+        }
+        .hero-bg-layer-3 {
+            position: absolute; top: 40%; left: 30%;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+        .hero-mountain {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+            background: linear-gradient(175deg, #7b9e6b 0%, #5a7d4f 50%, #3d5a35 100%);
+            clip-path: polygon(0% 55%, 10% 30%, 22% 50%, 35% 20%, 50% 45%, 65% 25%, 78% 42%, 90% 28%, 100% 38%, 100% 100%, 0% 100%);
+        }
+        .hero-trees {
+            position: absolute; bottom: 175px; left: 0; right: 0; height: 80px;
+        }
+        .hero-trees .tree1, .hero-trees .tree2, .hero-trees .tree3 {
+            position: absolute; bottom: 0; border-radius: 40% 40% 0 0; background: #5a8460;
+        }
+        .hero-trees .tree1 { left: 10%; width: 22px; height: 55px; }
+        .hero-trees .tree2 { left: 22%; width: 16px; height: 42px; background: #6b9470; }
+        .hero-trees .tree3 { right: 15%; width: 20px; height: 48px; }
+        .hero-tag {
+            position: relative; z-index: 2;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+            padding: 6px 20px; border-radius: 20px;
+            font-size: 13px; letter-spacing: 3px;
+            color: #5a8460; font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero-main-title {
+            position: relative; z-index: 2;
+            font-size: 30px; font-weight: 700;
+            color: #2c3a28; letter-spacing: 3px;
+            text-align: center; line-height: 1.4;
+            margin-bottom: 16px;
+        }
+        .hero-brand {
+            position: relative; z-index: 2;
+            font-size: 15px; color: #5a7d4f;
+            letter-spacing: 4px; font-weight: 400;
+        }
+        .hero-scroll-hint {
+            position: absolute; bottom: 30px; z-index: 3;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 6px; color: rgba(255,255,255,0.85); font-size: 12px;
+            animation: bounce 2s infinite;
+        }
+        .hero-scroll-hint .arrow {
+            width: 20px; height: 20px;
+            border-right: 2px solid rgba(255,255,255,0.8);
+            border-bottom: 2px solid rgba(255,255,255,0.8);
+            transform: rotate(45deg);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* 封面内容区 */
+        .cover-content {
+            padding: 48px 32px;
+        }
+        .cover-label {
+            font-size: 11px; letter-spacing: 4px;
+            color: #7b9e6b; font-weight: 600;
+            margin-bottom: 16px; text-transform: uppercase;
+        }
+        .cover-title {
+            font-size: 22px; font-weight: 700;
+            color: #2c3a28; margin-bottom: 28px;
+        }
+        .plan-preview {
+            display: flex; flex-direction: column; gap: 14px;
+            margin-bottom: 32px;
+        }
+        .plan-card {
+            display: flex; align-items: center; gap: 16px;
+            padding: 20px 18px;
+            background: #f8f6f3;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none; color: inherit;
+        }
+        .plan-card:hover {
+            background: #eef5e9;
+            transform: translateX(4px);
+        }
+        .plan-card .plan-num {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #7b9e6b, #5a8460);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px; font-weight: 700;
+            flex-shrink: 0;
+        }
+        .plan-card .plan-info { flex: 1; }
+        .plan-card .plan-name {
+            font-size: 16px; font-weight: 700; color: #3e3a36;
+            margin-bottom: 4px;
+        }
+        .plan-card .plan-brief {
+            font-size: 12px; color: #999;
+        }
+        .plan-card .plan-arrow {
+            font-size: 18px; color: #ccc;
+        }
+        .plan-card.coming-soon {
+            opacity: 0.5; cursor: default;
+        }
+        .plan-card.coming-soon:hover {
+            background: #f8f6f3; transform: none;
+        }
+        .plan-card .plan-badge {
+            font-size: 10px;
+            background: #f0ece2; color: #8a7e6b;
+            padding: 2px 8px; border-radius: 8px;
+        }
+
+        /* ===== 第2页 - 方案详情（绿色山林） ===== */
+        .plan-header {
+            position: relative;
+            height: 260px;
+            background: linear-gradient(180deg, #e8f0e3 0%, #c5d9b8 50%, #8aab7a 100%);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        /* 方案二 - 水系蓝色主题 */
+        .plan-header.water {
+            background: linear-gradient(180deg, #dceef5 0%, #b8dae8 40%, #6faec4 100%);
+        }
+        .plan-header.water .plan-label {
+            color: #4a8fa8;
+        }
+        .plan-header.water .plan-title {
+            color: #1a4a5a;
+        }
+        .plan-header.water .plan-subtitle {
+            color: #3a7a90;
+        }
+        .plan-header .plan-bg-circle {
+            position: absolute; top: -40px; right: -60px;
+            width: 240px; height: 240px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+        }
+        .plan-header .plan-label {
+            position: relative; z-index: 2;
+            background: rgba(255,255,255,0.85);
+            padding: 5px 16px; border-radius: 16px;
+            font-size: 11px; letter-spacing: 3px;
+            color: #5a8460; font-weight: 500;
+            margin-bottom: 14px;
+        }
+        .plan-header .plan-title {
+            position: relative; z-index: 2;
+            font-size: 28px; font-weight: 700;
+            color: #2c3a28; letter-spacing: 2px;
+        }
+        .plan-header .plan-subtitle {
+            position: relative; z-index: 2;
+            font-size: 13px; color: #5a7d4f;
+            letter-spacing: 2px; margin-top: 6px;
+        }
+
+        /* 内容区 */
+        .content-section {
+            padding: 40px 32px 32px;
+        }
+        .section-label {
+            font-size: 11px; letter-spacing: 4px;
+            color: #7b9e6b; font-weight: 600;
+            margin-bottom: 14px; text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 20px; font-weight: 700;
+            color: #2c3a28; margin-bottom: 22px;
+        }
+
+        /* 信息卡片 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .info-card {
+            background: #f8f6f3;
+            border-radius: 12px; padding: 18px 16px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .info-card .icon { font-size: 26px; margin-bottom: 6px; }
+        .info-card .label { font-size: 11px; color: #999; margin-bottom: 4px; }
+        .info-card .value { font-size: 15px; font-weight: 700; color: #3e3a36; }
+
+        /* 亮点卡片 */
+        .highlight-card {
+            background: linear-gradient(135deg, #e8f0e3, #dce8d5);
+            border-radius: 14px; padding: 26px 22px;
+            margin-bottom: 32px;
+            position: relative; overflow: hidden;
+        }
+        .highlight-card::after {
+            content: '';
+            position: absolute; top: -30px; right: -30px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+        }
+        .highlight-card h4 {
+            position: relative; z-index: 1;
+            font-size: 16px; font-weight: 700; color: #2c3a28;
+            margin-bottom: 10px;
+        }
+        .highlight-card p {
+            position: relative; z-index: 1;
+            font-size: 14px; color: #555; line-height: 1.8;
+        }
+
+        /* 特点列表 */
+        .feature-list {
+            display: flex; flex-direction: column; gap: 12px;
+            margin-bottom: 32px;
+        }
+        .feature-item {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 14px 16px;
+            background: #faf8f5;
+            border-radius: 10px;
+            border-left: 3px solid #7b9e6b;
+        }
+        .feature-item .dot {
+            width: 8px; height: 8px;
+            background: #7b9e6b; border-radius: 50%;
+            margin-top: 7px; flex-shrink: 0;
+        }
+        .feature-item .text {
+            font-size: 14px; color: #555; line-height: 1.6;
+        }
+
+        /* 视频 */
+        .video-section { margin-bottom: 32px; }
+        .video-wrapper {
+            position: relative; width: 100%;
+            border-radius: 12px; overflow: hidden;
+            background: #1a1a1a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .video-wrapper video {
+            width: 100%; display: block; border-radius: 12px;
+        }
+        .video-caption {
+            text-align: center; font-size: 12px;
+            color: #aaa; margin-top: 10px; letter-spacing: 1px;
+        }
+
+        /* 日期 */
+        .date-options {
+            display: flex; gap: 12px; margin-bottom: 32px;
+        }
+        .date-chip {
+            flex: 1;
+            padding: 14px 12px; text-align: center;
+            border: 2px solid #e0dbd2; border-radius: 10px;
+            cursor: pointer; transition: all 0.3s; background: #fff;
+        }
+        .date-chip:hover, .date-chip.selected {
+            border-color: #7b9e6b; background: #f3f8f0;
+        }
+        .date-chip .day { font-size: 22px; font-weight: 700; color: #3e3a36; }
+        .date-chip .weekday { font-size: 11px; color: #999; margin-top: 4px; }
+
+        /* 费用待定 */
+        .price-tbd {
+            text-align: center;
+            padding: 28px 20px;
+            background: #fdfbf8;
+            border: 1px dashed #d4cfc4;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        .price-tbd .tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: #f0ece2;
+            border-radius: 12px;
+            font-size: 12px; color: #8a7e6b;
+            margin-bottom: 8px;
+        }
+        .price-tbd .note { font-size: 14px; color: #999; }
+
+        /* CTA */
+        .cta-section { text-align: center; padding-bottom: 8px; }
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, #7b9e6b, #5a8460);
+            color: #fff; font-size: 16px; font-weight: 600;
+            border-radius: 30px; text-decoration: none;
+            letter-spacing: 2px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 24px rgba(122,158,107,0.3);
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(122,158,107,0.4);
+        }
+        .cta-sub { font-size: 12px; color: #bbb; margin-top: 12px; }
+
+        /* 图片画廊 */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .photo-gallery .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .photo-gallery .photo-item:hover {
+            transform: scale(1.03);
+        }
+        .photo-gallery .photo-item img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+        }
+        .photo-gallery .photo-item.wide {
+            grid-column: 1 / -1;
+            aspect-ratio: 16 / 9;
+        }
+
+        /* 灯箱 */
+        .lightbox {
+            display: none;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.92); z-index: 9999;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox img {
+            max-width: 90vw; max-height: 85vh;
+            border-radius: 8px; object-fit: contain;
+        }
+        .lightbox .close-btn {
+            position: absolute; top: 20px; right: 30px;
+            color: #fff; font-size: 36px; cursor: pointer;
+            line-height: 1;
+        }
+
+        /* 分隔线 */
+        .divider {
+            display: flex; align-items: center; gap: 16px;
+            padding: 28px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, #d4cfc4, transparent);
+        }
+        .divider .leaf { font-size: 20px; color: #7b9e6b; }
+
+        /* 页间导航 */
+        .page-nav {
+            max-width: 480px; margin: 0 auto 20px;
+            display: flex; gap: 10px;
+        }
+        .page-nav a {
+            flex: 1; text-align: center; padding: 12px;
+            background: #fff; border-radius: 10px;
+            text-decoration: none; color: #7b9e6b;
+            font-size: 13px; font-weight: 600;
+            border: 1px solid #e0dbd2;
+            transition: all 0.3s;
+        }
+        .page-nav a:hover {
+            background: #7b9e6b; color: #fff; border-color: #7b9e6b;
+        }
+
+        /* 响应式 */
+        @media (max-width: 520px) {
+            .page { margin: 0 12px 40px; border-radius: 12px; }
+            .hero-section { height: 560px; }
+            .hero-main-title { font-size: 24px; letter-spacing: 2px; }
+            .content-section { padding: 32px 22px; }
+            .info-grid { gap: 10px; }
+            .info-card { padding: 14px 12px; }
+            .top-bar { padding: 10px 20px; }
+            .top-bar .nav-links { display: none; }
+            .page-nav { margin: 0 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="38" cy="18" rx="7.5" ry="8.5" fill="#fff"/>
+                    <path d="M38 26 L38 30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M35 30 L32 58 L44 58 L42 30 Z" fill="#fff"/>
+                    <path d="M35 34 C28 42, 18 52, 14 62" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                    <path d="M42 33 C48 26, 60 16, 68 10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                    <path d="M34 57 L30 72 C28 78, 34 82, 36 76 L37 65" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M42 57 L52 74 C56 80, 60 78, 56 72 L48 62" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <line x1="12" y1="84" x2="60" y2="84" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                </svg>
+            </div>
+            <div class="logo-text">欣悦普拉提</div>
+        </div>
+        <div class="page-indicator">
+            <span>方案</span>
+            <div class="dot active" data-page="1"></div>
+            <div class="dot" data-page="2"></div>
+            <div class="dot" data-page="3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 第 1 页：封面首页 ==================== -->
+    <div class="pages-wrapper">
+
+        <div class="page" id="page1">
+            <!-- 封面大图 -->
+            <div class="hero-section">
+                <div class="hero-bg-layer-1"></div>
+                <div class="hero-bg-layer-2"></div>
+                <div class="hero-bg-layer-3"></div>
+                <div class="hero-trees">
+                    <div class="tree1"></div><div class="tree2"></div><div class="tree3"></div>
+                </div>
+                <div class="hero-mountain"></div>
+
+                <div class="hero-tag fade-in">SUMMER · 2026</div>
+                <div class="hero-main-title fade-in">欣悦普拉提<br>暑期徒步系列活动</div>
+                <div class="hero-brand fade-in">XINYUE PILATES · HIKING</div>
+
+                <div class="hero-scroll-hint">
+                    <span>向下探索</span>
+                    <div class="arrow"></div>
+                </div>
+            </div>
+
+            <!-- 封面内容：方案列表 -->
+            <div class="cover-content">
+                <div class="cover-label fade-in">PLAN</div>
+                <div class="cover-title fade-in">徒步方案</div>
+
+                <div class="plan-preview fade-in">
+                    <!-- 方案一 -->
+                    <a href="#page2" class="plan-card">
+                        <div class="plan-num">01</div>
+                        <div class="plan-info">
+                            <div class="plan-name">丛林穿越中卷沟</div>
+                            <div class="plan-brief">太原娄烦 · 7km · 亲水路线</div>
+                        </div>
+                        <div class="plan-arrow">→</div>
+                    </a>
+
+                    <!-- 方案二 - 水系小九寨 -->
+                    <a href="#page3" class="plan-card">
+                        <div class="plan-num" style="background: linear-gradient(135deg, #5ba0b5, #3a7a90);">02</div>
+                        <div class="plan-info">
+                            <div class="plan-name">水系小九寨</div>
+                            <div class="plan-brief">山西忻州 · 8km · 峡谷瀑布</div>
+                        </div>
+                        <div class="plan-arrow">→</div>
+                    </a>
+
+
+                </div>
+
+                <div class="price-tbd fade-in" style="margin-bottom:0;">
+                    <div class="tag">活动时间</div>
+                    <div class="note">7月中旬 / 下旬 · 具体日期待定</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页间导航 -->
+        <div class="page-nav">
+            <a href="#page1">← 首页</a>
+            <a href="#page2">方案一 →</a>
+        </div>
+
+        <!-- ==================== 第 2 页：方案一 丛林穿越中卷沟 ==================== -->
+        <div class="page" id="page2">
+            <!-- 方案页头 -->
+            <div class="plan-header">
+                <div class="plan-bg-circle"></div>
+                <div class="plan-label fade-in">方案一</div>
+                <div class="plan-title fade-in">丛林穿越中卷沟</div>
+                <div class="plan-subtitle fade-in">太原娄烦 · 交城娄烦界山</div>
+            </div>
+
+            <!-- 详细内容 -->
+            <div class="content-section">
+
+                <!-- 目的地概览 -->
+                <div class="section-label fade-in">DESTINATION</div>
+                <div class="section-title fade-in">目的地概览</div>
+
+                <div class="info-grid fade-in">
+                    <div class="info-card">
+                        <div class="icon">📍</div>
+                        <div class="label">地点</div>
+                        <div class="value">太原 · 娄烦</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⛰️</div>
+                        <div class="label">位置</div>
+                        <div class="value">交城娄烦界山</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">📏</div>
+                        <div class="label">徒步距离</div>
+                        <div class="value">7 km</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⬆️ 爬升</div>
+                        <div class="label">累计爬升</div>
+                        <div class="value">450 m</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⬇️ 下降</div>
+                        <div class="label">累计下降</div>
+                        <div class="value">320 m</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🚗</div>
+                        <div class="label">单程交通</div>
+                        <div class="value">约 2 小时</div>
+                    </div>
+                </div>
+
+                <!-- 分隔 -->
+                <div class="divider"><span class="leaf">🌿</span></div>
+
+                <!-- 线路亮点 -->
+                <div class="section-label fade-in">HIGHLIGHTS</div>
+                <div class="section-title fade-in">线路亮点</div>
+
+                <div class="highlight-card fade-in">
+                    <h4>🌊 一半河水，一半溪声</h4>
+                    <p>线路位于交城县西北境，西北与云顶山相连。一半的路线沿着河水蜿蜒前行，一半的路程与潺潺溪水相伴，在清凉水声中感受夏日山林的美好。</p>
+                </div>
+
+                <div class="feature-list fade-in">
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>灵活可控</strong> — 线路可随时折返，随时减少公里数，适合不同体能水平的会员参与</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>亲水路线</strong> — 沿途溪流相伴，清凉惬意，是夏日徒步的绝佳选择</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>山林秘境</strong> — 云顶山脉相连，丛林茂密，空气清新，远离城市喧嚣</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>普拉提 + 自然</strong> — 将在大自然中融入普拉提呼吸练习，身心合一</div>
+                    </div>
+                </div>
+
+                <!-- 视频提示 -->
+                <div class="video-section fade-in">
+                    <div class="price-tbd" style="margin-bottom:0;">
+                        <div class="tag">🎬 线路视频</div>
+                        <div class="note">中卷沟实拍视频已单独分享至微信群</div>
+                    </div>
+                </div>
+
+                <!-- 分隔 -->
+                <div class="divider"><span class="leaf">🌿</span></div>
+
+                <!-- 活动日期 -->
+                <div class="section-label fade-in">DATE</div>
+                <div class="section-title fade-in">待定日期（二选一）</div>
+
+                <div class="date-options fade-in">
+                    <div class="date-chip selected">
+                        <div class="day">7月11日</div>
+                        <div class="weekday">周五</div>
+                    </div>
+                    <div class="date-chip">
+                        <div class="day">7月18日</div>
+                        <div class="weekday">周五</div>
+                    </div>
+                </div>
+
+                <!-- 费用待定 -->
+                <div class="price-tbd fade-in">
+                    <div class="tag">费用说明</div>
+                    <div class="note">活动费用待定，敬请关注后续通知</div>
+                </div>
+
+                <!-- 报名 CTA -->
+                <div class="cta-section fade-in">
+                    <a href="#" class="cta-btn">立即报名咨询</a>
+                    <div class="cta-sub">名额有限 · 先到先得</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 页间导航 -->
+        <div class="page-nav">
+            <a href="#page1">← 首页</a>
+            <a href="#page2">↑ 返回顶部</a>
+        </div>
+
+        <!-- ==================== 第 3 页：方案二 水系小九寨 ==================== -->
+        <div class="page" id="page3">
+            <!-- 方案页头 - 水系蓝色 -->
+            <div class="plan-header water">
+                <div class="plan-bg-circle"></div>
+                <div class="plan-label fade-in">方案二</div>
+                <div class="plan-title fade-in">水系小九寨</div>
+                <div class="plan-subtitle fade-in">山西忻州 · 峡谷瀑布 · 青山绿水</div>
+            </div>
+
+            <!-- 详细内容 -->
+            <div class="content-section">
+
+                <!-- 目的地概览 -->
+                <div class="section-label fade-in">DESTINATION</div>
+                <div class="section-title fade-in">目的地概览</div>
+
+                <div class="info-grid fade-in">
+                    <div class="info-card">
+                        <div class="icon">📍</div>
+                        <div class="label">地点</div>
+                        <div class="value">山西 · 忻州</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🏞️</div>
+                        <div class="label">地貌</div>
+                        <div class="value">峡谷溪流</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">📏</div>
+                        <div class="label">徒步距离</div>
+                        <div class="value">8 km</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⬆️ 爬升</div>
+                        <div class="label">累计爬升</div>
+                        <div class="value">200 m</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⬇️ 下降</div>
+                        <div class="label">累计下降</div>
+                        <div class="value">200 m</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🚗</div>
+                        <div class="label">单程交通</div>
+                        <div class="value">约 2 小时</div>
+                    </div>
+                </div>
+
+                <!-- 分隔 -->
+                <div class="divider"><span class="leaf">💧</span></div>
+
+                <!-- 实拍照片 -->
+                <div class="section-label fade-in">GALLERY</div>
+                <div class="section-title fade-in">实拍风光</div>
+
+                <div class="photo-gallery fade-in">
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210210_154_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210210_155_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210211_156_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210212_157_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item wide">
+                        <img src="images/微信图片_20260625210213_158_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210213_159_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/微信图片_20260625210214_160_2.jpg" alt="小九寨风光" loading="lazy" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+
+                <!-- 分隔 -->
+                <div class="divider"><span class="leaf">💧</span></div>
+
+                <!-- 线路亮点 -->
+                <div class="section-label fade-in">HIGHLIGHTS</div>
+                <div class="section-title fade-in">线路亮点</div>
+
+                <div class="highlight-card fade-in" style="background: linear-gradient(135deg, #e0f0f5, #d0e8f0);">
+                    <h4>💧 沿溪而上，飞流直下</h4>
+                    <p>山野郁郁葱葱，峡谷地貌独特。沿溪而上，瀑布飞流直下，小溪流水潺潺。夏天青山绿水，每一步皆有景致，仿佛置身九寨沟。</p>
+                </div>
+
+                <div class="feature-list fade-in">
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>灵活可控</strong> — 线路可随时折返，随时减少公里数，适合不同体能水平的会员参与</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>峡谷地貌</strong> — 独特的峡谷溪流景观，飞瀑流泉，夏日清凉首选</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>青山绿水</strong> — 山野郁郁葱葱，一步一景，拍照打卡绝佳之地</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="dot"></div>
+                        <div class="text"><strong>轻松徒步</strong> — 爬升仅200m，比方案一更轻松，适合新手和休闲体验</div>
+                    </div>
+                </div>
+
+                <!-- 分隔 -->
+                <div class="divider"><span class="leaf">💧</span></div>
+
+                <!-- 活动日期 -->
+                <div class="section-label fade-in">DATE</div>
+                <div class="section-title fade-in">待定日期（二选一）</div>
+
+                <div class="date-options fade-in">
+                    <div class="date-chip selected">
+                        <div class="day">7月11日</div>
+                        <div class="weekday">周五</div>
+                    </div>
+                    <div class="date-chip">
+                        <div class="day">7月18日</div>
+                        <div class="weekday">周五</div>
+                    </div>
+                </div>
+
+                <!-- 费用待定 -->
+                <div class="price-tbd fade-in">
+                    <div class="tag">费用说明</div>
+                    <div class="note">活动费用待定，敬请关注后续通知</div>
+                </div>
+
+                <!-- 报名 CTA -->
+                <div class="cta-section fade-in">
+                    <a href="#" class="cta-btn">立即报名咨询</a>
+                    <div class="cta-sub">名额有限 · 先到先得</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 页间导航 -->
+        <div class="page-nav">
+            <a href="#page1">← 首页</a>
+            <a href="#page2">← 方案一</a>
+            <a href="#page3">↑ 返回顶部</a>
+        </div>
+
+    </div>
+
+    <!-- 灯箱 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img src="" alt="预览大图" id="lightbox-img">
+    </div>
+
+    <!-- 底部 -->
+    <div style="text-align:center; padding: 40px 20px 80px; color: #bbb; font-size: 13px;">
+        欣悦普拉提 · XINYUE PILATES<br>
+        <span style="font-size:11px;">身心合一 · 自然同行</span>
+    </div>
+
+    <script>
+        // 滚动渐入动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 灯箱
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // 日期选择交互
+        document.querySelectorAll('.date-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 页面指示器更新（滚动时检测当前页面）
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.page-indicator .dot');
+        const pageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const pageNum = entry.target.id.replace('page', '');
+                    dots.forEach(d => {
+                        d.classList.toggle('active', d.dataset.page === pageNum);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        pages.forEach(p => pageObserver.observe(p));
+    </script>
+
+</body>
+</html>
